@@ -9,14 +9,14 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
   const [teamMembers, setTeamMembers] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch('/api/team')
-      .then(res => res.json())
-      .then(data => {
+    fetch(`${import.meta.env.VITE_API_URL}/api/team`)
+      .then((res) => res.json())
+      .then((data) => {
         if (data && data.length > 0) {
           setTeamMembers(data);
         }
       })
-      .catch(err => console.error('Error fetching team members:', err));
+      .catch((err) => console.error("Error fetching team members:", err));
   }, []);
 
   return (

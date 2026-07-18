@@ -1,11 +1,9 @@
 import axios from "axios";
 
 const axiosPublic = axios.create({
-  baseURL: window.location.origin
+  baseURL: import.meta.env.VITE_API_URL,
 });
 
-export const useAxiosPublic = () => {
-  return axiosPublic;
-};
+export const useAxiosPublic = () => axiosPublic;
 
 export default useAxiosPublic;

@@ -204,7 +204,9 @@ export default function DashboardPage({
     setLoadingAnalytics(true);
     try {
       // 1. Fetch live analytics from MongoDB
-      const resAnal = await fetch('/api/admin/analytics');
+      const resAnal = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/admin/analytics`,
+      );
       const dataAnal = await resAnal.json();
       if (dataAnal.success && dataAnal.stats) {
         const s = dataAnal.stats;
@@ -229,21 +231,23 @@ export default function DashboardPage({
       }
 
       // 2. Fetch real orders from MongoDB
-      const resOrders = await fetch('/api/orders');
+      const resOrders = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/orders`,
+      );
       const dataOrders = await resOrders.json();
       if (Array.isArray(dataOrders)) {
         setOrders(dataOrders);
       }
 
       // 3. Fetch real tickets from MongoDB
-      const resTickets = await fetch('/api/tickets');
+      const resTickets = await fetch(`${import.meta.env.VITE_API_URL}/api/tickets`);
       const dataTickets = await resTickets.json();
       if (Array.isArray(dataTickets)) {
         setTickets(dataTickets);
       }
 
       // 4. Fetch real registered users list from MongoDB
-      const resUsers = await fetch('/api/users');
+      const resUsers = await fetch(`${import.meta.env.VITE_API_URL}/api/users`);
       const dataUsers = await resUsers.json();
       if (Array.isArray(dataUsers)) {
         setUsersList(dataUsers);
@@ -659,13 +663,16 @@ export default function DashboardPage({
     reader.onload = async () => {
       try {
         const base64Data = reader.result as string;
-        const response = await fetch('/api/upload-image', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
+        const response = await fetch(
+          `${import.meta.env.VITE_API_URL}/api/upload-image`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ image: base64Data }),
           },
-          body: JSON.stringify({ image: base64Data }),
-        });
+        );
 
         const data = await response.json();
         
@@ -734,10 +741,10 @@ export default function DashboardPage({
   const [clearResult, setClearResult] = useState<any>(null);
 
   const fetchDbStatus = () => {
-    fetch('/api/db-status')
-      .then(res => res.json())
-      .then(data => setDbStatus(data))
-      .catch(err => console.error('Error fetching database status:', err));
+    fetch(`${import.meta.env.VITE_API_URL}/api/db-status`)
+      .then((res) => res.json())
+      .then((data) => setDbStatus(data))
+      .catch((err) => console.error("Error fetching database status:", err));
   };
 
   useEffect(() => {
@@ -747,14 +754,14 @@ export default function DashboardPage({
   const handleSeedDatabase = () => {
     setSeedingLoading(true);
     setSeedingResult(null);
-    fetch('/api/init-db', { method: 'POST' })
-      .then(res => res.json())
-      .then(data => {
+    fetch(`${import.meta.env.VITE_API_URL}/api/init-db`, { method: "POST" })
+      .then((res) => res.json())
+      .then((data) => {
         setSeedingResult(data);
         setSeedingLoading(false);
         fetchDbStatus();
       })
-      .catch(err => {
+      .catch((err) => {
         setSeedingResult({ success: false, error: err.message });
         setSeedingLoading(false);
       });
@@ -766,7 +773,7 @@ export default function DashboardPage({
     }
     setClearLoading(true);
     setClearResult(null);
-    fetch('/api/clear-db', { method: 'POST' })
+    fetch(`${import.meta.env.VITE_API_URL}/api/clear-db`, { method: 'POST' })
       .then(res => res.json())
       .then(data => {
         setClearResult(data);
@@ -829,7 +836,7 @@ export default function DashboardPage({
     };
 
     try {
-      const response = await fetch('/api/products', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/products`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -955,7 +962,7 @@ export default function DashboardPage({
     }));
 
     try {
-      const response = await fetch(`/api/orders/${orderId}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/orders/${orderId}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"

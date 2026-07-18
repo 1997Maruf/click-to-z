@@ -114,38 +114,54 @@ export default function HomePage({
   const [blogs, setBlogs] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch('/api/categories')
-      .then(res => res.json())
-      .then(data => { if (data && data.length > 0) setCategories(data); })
-      .catch(err => console.error('Error fetching categories in Home:', err));
+    fetch(`${import.meta.env.VITE_API_URL}/api/categories`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && data.length > 0) setCategories(data);
+      })
+      .catch((err) => console.error("Error fetching categories in Home:", err));
 
-    fetch('/api/brands')
-      .then(res => res.json())
-      .then(data => { if (data && data.length > 0) setBrands(data); })
-      .catch(err => console.error('Error fetching brands in Home:', err));
+    fetch(`${import.meta.env.VITE_API_URL}/api/brands`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && data.length > 0) setBrands(data);
+      })
+      .catch((err) => console.error("Error fetching brands in Home:", err));
 
-    fetch('/api/category-banners')
-      .then(res => res.json())
-      .then(data => { if (data && data.length > 0) setCategoryBanner3Col(data); })
-      .catch(err => console.error('Error fetching banners in Home:', err));
+    fetch(`${import.meta.env.VITE_API_URL}/api/category-banners`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && data.length > 0) setCategoryBanner3Col(data);
+      })
+      .catch((err) =>
+        console.error("Error fetching banners in Home:", err),
+      );
 
-    fetch('/api/popular-categories')
-      .then(res => res.json())
-      .then(data => { if (data && data.length > 0) setPopularCategoryRow(data); })
-      .catch(err => console.error('Error fetching popular categories in Home:', err));
+    fetch(`${import.meta.env.VITE_API_URL}/api/popular-categories`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && data.length > 0) setPopularCategoryRow(data);
+      })
+      .catch((err) =>
+        console.error("Error fetching popular categories in Home:", err),
+      );
 
-    fetch('/api/hero-banners')
-      .then(res => res.json())
-      .then(data => { if (data && data.length > 0) setHeroBanners(data); })
-      .catch(err => console.error('Error fetching hero banners in Home:', err));
+    fetch(`${import.meta.env.VITE_API_URL}/api/hero-banners`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && data.length > 0) setHeroBanners(data);
+      })
+      .catch((err) =>
+        console.error("Error fetching hero banners in Home:", err),
+      );
 
-    fetch('/api/hero-offers')
-      .then(res => res.json())
+    fetch(`${import.meta.env.VITE_API_URL}/api/hero-offers`)
+      .then((res) => res.json())
       .then(data => { if (data && data.length > 0) setHeroOffers(data); })
       .catch(err => console.error('Error fetching hero offers in Home:', err));
 
-    fetch('/api/blogs')
-      .then(res => res.json())
+    fetch(`${import.meta.env.VITE_API_URL}/api/blogs`)
+      .then((res) => res.json())
       .then(data => { if (data && data.length > 0) setBlogs(data); })
       .catch(err => console.error('Error fetching blogs in Home:', err));
   }, []);

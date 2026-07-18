@@ -41,14 +41,14 @@ export default function ShopPage({
   const [popularCategoryRow, setPopularCategoryRow] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch('/api/popular-categories')
-      .then(res => res.json())
-      .then(data => {
+    fetch(`${import.meta.env.VITE_API_URL}/api/popular-categories`)
+      .then((res) => res.json())
+      .then((data) => {
         if (data && data.length > 0) {
           setPopularCategoryRow(data);
         }
       })
-      .catch(err => console.error('Error fetching popular categories:', err));
+      .catch((err) => console.error("Error fetching popular categories:", err));
   }, []);
 
   const activeProducts = products || [];

@@ -198,7 +198,7 @@ export const AdminProductManager: React.FC<AdminProductManagerProps> = ({
       reader.onloadend = async () => {
         const base64data = reader.result as string;
         try {
-          const response = await fetch('/api/upload-image', {
+          const response = await fetch(`${import.meta.env.VITE_API_URL}/api/upload-image`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ image: base64data })
@@ -279,7 +279,7 @@ export const AdminProductManager: React.FC<AdminProductManagerProps> = ({
     };
 
     try {
-      const response = await fetch('/api/products', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/products`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newProduct)
