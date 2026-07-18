@@ -1,0 +1,6 @@
+{
+  "name": "SWOO TECH MART",
+  "description": "A comprehensive modern e-commerce web application for electronics and tech products, built with React and Tailwind CSS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
